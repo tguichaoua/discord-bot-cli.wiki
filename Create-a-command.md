@@ -25,6 +25,7 @@ export default cmd;
 The `makeCommand` function take 2 arguments: 
 - The command name: the name to type to execute this command.
 - The command definition: an object that contain some property to define command behaviour.
+
 It return an object that must be exported by default and contain data used by `CommandSet` load the command.
 It contain also a variable `executor` to attach a function that will be called when the command is executed.
 
@@ -48,3 +49,42 @@ cmd.executor = async ({ foo, goo, hoo }, { }, { }) => {
 
 };
 ```
+An argument is defined by the following properties :
+- type : The type of the argument. Either `string`, `boolean`, `integer`, `float`, `user`, `role`, `channel`, `guild`, `channel`, `dm channel`, `text channel`, `voice channel`, `category channel`, `news channel` or `store channel`
+- description (optional) : A description of the argument.
+- optional (optional) : A boolean the determin if the argument is optional or not. (default if false).
+- defaultValue (optional) : The value returned if the argument is not provided.
+
+The order of arguments is important, it determin the order in wich argument must be passed. Also optional arguments must come after non-optional arguments.
+
+# Flags
+```ts
+const cmd = makeCommand("$NAME$", {
+    description: "DESCRIPTION",
+    flags: {
+        foo: { type: "string", description: "This is the foo flag !", shortcut: "f"},
+        goo: { type: "user", shortcut: "G" },
+        hoo: { type: "number", defaultValue: 5 }
+    }
+});
+
+cmd.executor = async ({ }, { foo, goo, hoo }, { }) => {
+
+};
+```
+A flag is defined by the following properties :
+- type : The type of the flag. (see Argument type)
+- description (optional) : A description of the flag.
+- defaultValue (optional) : The value returned if the flag is not provided.
+- shortcut (optional) : Define the shortcut version of the flag.
+
+# Contextual Data
+
+The third argument of the exector contains following values:
+- `message` The message that execute the command.
+- `guild` The guild where the command is executed.
+- `member` The guild member that execute the command.
+- `options` The `ParseOptions` object that contains options passed to `CommandSet` when message has been parsed.
+- `commandSet` The `CommandSet` object that execute the command.
+- `rest` An array of string, containing unused arguments.
+
