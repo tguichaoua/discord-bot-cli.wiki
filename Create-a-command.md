@@ -41,7 +41,7 @@ const cmd = makeCommand("$NAME$", {
     args: {
         foo: { type: "string", description: "This is the foo argument !"},
         goo: { type: "user", optional: true },
-        hoo: { type: "number", optional: true, defaultValue: 5 }
+        hoo: { type: "number", optional: true, defaultValue: 1, validator: v => v < 1 ? "hoo must be at least 1 !" : true; }
     }
 });
 
@@ -54,6 +54,7 @@ An argument is defined by the following properties :
 - description (optional) : A description of the argument.
 - optional (optional) : A boolean the determin if the argument is optional or not. (default if false).
 - defaultValue (optional) : The value returned if the argument is not provided.
+- validator (optional) : A function that take the parsed value and return true if valid, false if invalid. If the returned value is a string, it considered as invalid and the returned string is send as reply message to the user that execute the command.
 
 The order of arguments is important, it determin the order in wich argument must be passed. Also optional arguments must come after non-optional arguments.
 
@@ -77,6 +78,7 @@ A flag is defined by the following properties :
 - description (optional) : A description of the flag.
 - defaultValue (optional) : The value returned if the flag is not provided.
 - shortcut (optional) : Define the shortcut version of the flag.
+- validator (optional) : see Argument validator.
 
 # Contextual Data
 
