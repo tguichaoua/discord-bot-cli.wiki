@@ -1,4 +1,4 @@
-> **Note** This wiki is under construction.
+> **Note** Some pages have not been created or are under construction.
 
 
 Welcome to the discord-bot-cli wiki!
