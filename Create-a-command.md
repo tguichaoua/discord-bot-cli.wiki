@@ -36,8 +36,8 @@ The executor is a function that take 3 arguments: parsed command argument (see <
 # Arguments
 
 ```ts
-const cmd = makeCommand("$NAME$", {
-    description: "DESCRIPTION",
+const cmd = makeCommand("ping", {
+    description: "A test command.",
     args: {
         foo: { type: "string", description: "This is the foo argument !"},
         goo: { type: "user", optional: true },
@@ -60,8 +60,8 @@ The order of arguments is important, it determin the order in wich argument must
 
 # Flags
 ```ts
-const cmd = makeCommand("$NAME$", {
-    description: "DESCRIPTION",
+const cmd = makeCommand("ping", {
+    description: "A test command.",
     flags: {
         foo: { type: "string", description: "This is the foo flag !", shortcut: "f"},
         goo: { type: "user", shortcut: "G" },
@@ -90,3 +90,75 @@ The third argument of the exector contains following values:
 - `commandSet` The `CommandSet` object that execute the command.
 - `rest` An array of string, containing unused arguments.
 
+# Command Settings
+
+```ts
+const cmd = makeCommand("ping", {
+    description: "A test command.",
+    ignore: true,
+    guildOnly: true,
+    devOnly: true,
+});
+```
+
+- `ignore` : if set to true, this command will not be loaded (default is false).
+- `guildOnly` : if set to true, the command can only be executed from a server (default is false).
+- `devOnly` : if set to true, only users registred as dev in `ParseOptions` can see and execute this command.
+
+# Sub commands
+
+It's possible to define sub command, by providing a `CommandDefinition` in `subs`.  
+
+```ts
+const cmd = makeCommand("ping", {
+    description: "A test command.",
+    subs: {
+        foo : {
+            description: "",
+            args: { },
+            flags: { },
+        },
+        goo : {
+            subs: {
+                hoo : { }
+            }
+        }
+    }
+});
+
+cmd.subs.foo.executor = async ({}, {}, {}) => {
+
+}
+
+cmd.subs.goo.subs.hoo.executor = async ({}, {}, {}) => {
+
+}
+```
+Sub commands are callable with the following syntax:  
+`ping foo` or `ping goo hoo`
+
+# Sub command settings
+
+Sub commands can also define command settings (see <a href="#Command settings">Command Settings</a>). The value of undefined sub commans settings are based on parent command settings instead of the default value. You can overwrite this behaviour by adding `inherit: false` to the sub command.
+
+```ts
+const cmd = makeCommand("ping", {
+    description: "A test command.",
+    guildOnly: true,
+    subs: {
+        foo : {
+            description: "",
+            guildOnly: false,
+            args: { },
+            flags: { },
+        },
+        goo : {
+            subs: {
+                hoo : { inherit: false }
+            }
+        }
+    }
+});
+```
+
+In the example above, `ping` and `goo` are guild only; `foo` and `hoo` are not.
