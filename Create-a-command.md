@@ -1,9 +1,8 @@
-> **_NOTE:_**  This section is not complete yet.  
 
 > **_NOTE:_**  The following tutorial use typescript, some functionality may not work in javascript.
 
 # Create command file
-You can create a template file for command by running this command `npm run cmd -- /path/to/folder/commandName` (see <a href="https://github.com/baanloh/discord-bot-cli/wiki/Installation-and-Setup#setup">Setup</a>) or by creating a file with `.cmd.ts` extension and copy-paste the template code.
+You can create a template file for command by running this command `npm run cmd -- /path/to/folder/commandName` (see [Setup](https://github.com/baanloh/discord-bot-cli/wiki/Installation-and-Setup#setup)) or by creating a file with `.cmd.ts` extension and copy-paste the template code.
 
 ### Command template
 ```ts
@@ -31,7 +30,7 @@ It contain also a variable `executor` to attach a function that will be called w
 
 # Executor
 
-The executor is a function that take 3 arguments: parsed command argument (see <a href="#">Arguments</a>), parsed flags (see <a href="#">Flags</a>) and contextual data (see <a href="#">Contextual Data</a>).
+The executor is a function that take 3 arguments: parsed command argument (see [Arguments](#arguments)), parsed flags (see [Flags](#flags)) and contextual data (see [Contextual Data](#contextual-data)).
 
 # Arguments
 
@@ -103,7 +102,7 @@ const cmd = makeCommand("ping", {
 
 - `ignore` : if set to true, this command will not be loaded (default is false).
 - `guildOnly` : if set to true, the command can only be executed from a server (default is false).
-- `devOnly` : if set to true, only users registred as dev in `ParseOptions` can see and execute this command.
+- `devOnly` : if set to true, only users registred as dev in `ParseOptions` can see and execute this command (default is false).
 
 # Sub commands
 
@@ -139,7 +138,7 @@ Sub commands are callable with the following syntax:
 
 # Sub command settings
 
-Sub commands can also define command settings (see <a href="#Command settings">Command Settings</a>). The value of undefined sub commans settings are based on parent command settings instead of the default value. You can overwrite this behaviour by adding `inherit: false` to the sub command.
+Sub commands can also define command settings (see [Command Settings](#command-settings)). The value of undefined sub commans settings are based on parent command settings instead of the default value. You can overwrite this behaviour by adding `inherit: false` to the sub command.
 
 ```ts
 const cmd = makeCommand("ping", {
