@@ -22,4 +22,4 @@ Here a list of features planned to be implemented in a near future.
 - **Throttling**: limit the usage of a command in time.
 
 # An idea of feature ?
-You have an idea of feature to add ? Click [here](https://github.com/baanloh/discord-bot-cli/issues/new) and create an issue to explain this feature.
+You have an idea of feature to add ? Click [here](https://github.com/baanloh/discord-bot-cli/issues/new/choose) and create an issue to explain this feature.
