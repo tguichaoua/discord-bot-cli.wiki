@@ -22,15 +22,18 @@ export default cmd;
 # `makeCommand`
 
 The `makeCommand` function take 2 arguments: 
-- The command name: the name to type to execute this command.
-- The command definition: an object that contain some property to define command behaviour.
+- **The command name**: the name to type to execute this command.
+- **The command definition**: an object that contain some properties to define the command's behaviour.
 
-It return an object that must be exported by default and contain data used by `CommandSet` load the command.
-It contain also a variable `executor` to attach a function that will be called when the command is executed.
+It return an object that must be exported by default and contain data used by `CommandSet` to load the command.  
+It contain also a handler `executor` to attach a function that will be called when the command is executed.
 
 # Executor
 
-The executor is a function that take 3 arguments: parsed command argument (see [Arguments](#arguments)), parsed flags (see [Flags](#flags)) and contextual data (see [Contextual Data](#contextual-data)).
+The executor is a function that take 3 arguments: 
+- **Parsed argument** (see [Arguments](#arguments))
+- **Parsed flags** (see [Flags](#flags))
+- **Contextual data** (see [Contextual Data](#contextual-data)).
 
 # Arguments
 
@@ -49,13 +52,13 @@ cmd.executor = async ({ foo, goo, hoo }, { }, { }) => {
 };
 ```
 An argument is defined by the following properties :
-- type : The type of the argument. Either `string`, `boolean`, `integer`, `float`, `user`, `role`, `channel`, `guild`, `channel`, `dm channel`, `text channel`, `voice channel`, `category channel`, `news channel` or `store channel`
-- description (optional) : A description of the argument.
-- optional (optional) : A boolean the determin if the argument is optional or not. (default if false).
-- defaultValue (optional) : The value returned if the argument is not provided.
-- validator (optional) : A function that take the parsed value and return true if valid, false if invalid. If the returned value is a string, it considered as invalid and the returned string is send as reply message to the user that execute the command.
+- **type** : The type of the argument. Either `string`, `boolean`, `integer`, `float`, `user`, `role`, `channel`, `guild`, `channel`, `dm channel`, `text channel`, `voice channel`, `category channel`, `news channel` or `store channel`
+- **description** *(optional)* : A description of the argument.
+- **optional** *(optional)* : A boolean the determine if the argument is optional or not. (default if false).
+- **defaultValue** *(optional)* : The value returned if the argument is not provided.
+- **validator** *(optional)* : A function that take the parsed value and return true if valid, false if invalid. If the returned value is a string, it considered as invalid and the returned string is send as reply message to the user that execute the command.
 
-The order of arguments is important, it determin the order in wich argument must be passed. Also optional arguments must come after non-optional arguments.
+The order of arguments is important, it determine the order in wich argument must be passed. Also optional arguments must come after non-optional arguments.
 
 # Flags
 ```ts
@@ -73,11 +76,11 @@ cmd.executor = async ({ }, { foo, goo, hoo }, { }) => {
 };
 ```
 A flag is defined by the following properties :
-- type : The type of the flag. (see Argument type)
-- description (optional) : A description of the flag.
-- defaultValue (optional) : The value returned if the flag is not provided.
-- shortcut (optional) : Define the shortcut version of the flag.
-- validator (optional) : see Argument validator.
+- **type** : The type of the flag. (see Argument type)
+- **description** *(optional)* : A description of the flag.
+- **defaultValue** *(optional)* : The value returned if the flag is not provided.
+- **shortcut** *(optional)* : The shortcut version of the flag.
+- **validator** *(optional)* : See Argument validator.
 
 # Contextual Data
 
@@ -133,12 +136,12 @@ cmd.subs.goo.subs.hoo.executor = async ({}, {}, {}) => {
 
 }
 ```
-Sub commands are callable with the following syntax:  
+Sub commands are can be executed with the following syntax:  
 `ping foo` or `ping goo hoo`
 
 # Sub command settings
 
-Sub commands can also define command settings (see [Command Settings](#command-settings)). The value of undefined sub commans settings are based on parent command settings instead of the default value. You can overwrite this behaviour by adding `inherit: false` to the sub command.
+Sub commands can also define command settings (see [Command Settings](#command-settings)). The value of undefined sub command settings are based on parent command settings instead of the default value. You can overwrite this behaviour by adding `inherit: false` to the sub command.
 
 ```ts
 const cmd = makeCommand("ping", {
