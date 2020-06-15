@@ -14,10 +14,6 @@ discord-bot-cli is a npm package based on [`discord.js`](https://www.npmjs.com/p
 - **Flags**: discord-bot-cli can handle flags.
 - **Sub command**: it's possible to create a system of sub command.
 - **Build-in commands**: discord-bot-cli contains some build-in commands such as help or list you can load or overwrite by creating them your self.
-
-# Future Features
-Here a list of features planned to be implemented in a near future.
-
 - **Command reload**: possibility to reload a specific command without restart the bot.
 - **Throttling**: limit the usage of a command in time.
 
