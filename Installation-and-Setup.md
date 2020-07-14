@@ -3,9 +3,19 @@ From your node project, run the following command to install the module : `npm i
 You must have also have <a href="https://www.npmjs.com/package/discord.js">`discord.js`</a> installed.
 
 # Setup
+If you use typescript, you must enable the `strict` flag to resolve properly types.
+### tsconfig.json
+```json
+{
+    "compilerOptions": {
+        "strict": true
+    }
+}
+```
+
 
 To be able to create template file for command or localization, you need to add some script to `package.json`
-
+### package.json
 ```jsonc
 {
     // ...
