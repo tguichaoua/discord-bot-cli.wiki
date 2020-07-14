@@ -100,12 +100,36 @@ const cmd = makeCommand("ping", {
     ignore: true,
     guildOnly: true,
     devOnly: true,
+    deleteMessage: true,
+    clientPermissions: ["ADMINISTRATOR"],
+    userPermissions: ["ADMINISTRATOR"],
+    throttling: { count: 300, duration: 30 * 60, includeAdmins: true },
+    useThrottlerForSubs: true,
+    canUse: (user, message) => user.username !== "bob",
+    useHelpOnSubs: true,
+    help: (command, { message, options, commandSet }) => {
+        await message.channel.send(`Command name is ${command.name}`);
+    },
 });
 ```
 
-- `ignore` : if set to true, this command will not be loaded (default is false).
-- `guildOnly` : if set to true, the command can only be executed from a server (default is false).
-- `devOnly` : if set to true, only users registred as dev in `ParseOptions` can see and execute this command (default is false).
+- **`ignore`**: if set to true, this command will not be loaded (default is `false`).
+- **`guildOnly`**: if set to true, the command can only be executed from a server (default is `false`).
+- **`devOnly`**: if set to true, only users registred as dev in `ParseOptions` can see and execute this command (default is `false`).
+- **`deleteMessage`**: if set to true, the command message will be deleted after command execution. (default is `false`).
+- **`clientPermissions`**: an array of permissions that the client must have to perform the action. If the client has not the required permissions, `CommandSet#Parse` return the status `client permissions`.
+- **`userPermissions`**: an array of permissions that the user must have to perform the action. If the user has not the required permissions, `CommandSet#Parse` return the status `unauthorized user`.
+- **`throttling`**:
+  - **`count`**: how many time the command can be used before being throttled.
+  - **`duration`**: how many seconds before the throttler is reset.
+  - **`includeAdmins`**: if set to true, admins are also subject to the throttler. (default is `false`)
+- **`useThrottlerForSubs`**: if set to true, the sub commands will use this command's throttler. (default is `false`)
+- **`canUse`**: a handler that is executed before the command to determine if the user is allowed to use the command. The handler can return one of the following values:
+  - `true`: the user is allowed.
+  - `false`: the user is not allowed. `CommandSet#Parse` return status `unauthorized user`.
+  - any `string`: the user is not allowed. `CommandSet#Parse` return status `unauthorized user`. The returned string is send as message replying.
+- **`useHelpOnSubs`**: if set to true, the `help` handler of this command is also called for sub commands.
+- **`help`**: this handler is called when the build-in command `help` is called on this command instead of the default help handler.
 
 # Sub commands
 
