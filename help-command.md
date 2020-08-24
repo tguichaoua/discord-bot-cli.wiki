@@ -56,7 +56,7 @@ commands.helpHandler = async (command, { message, options }) => {
 ```
 
 ##### 3) default
-This help handler is called if there is not command level handler not command set level handler.
+This help handler is called if there is not command level handler nor command set level handler.
 
 This handler produce a embed message with automaticaly generated data from the command.
 
