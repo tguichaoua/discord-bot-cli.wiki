@@ -107,7 +107,7 @@ const cmd = makeCommand("ping", {
     useThrottlerForSubs: true,
     canUse: (user, message) => user.username !== "bob",
     useHelpOnSubs: true,
-    help: (command, { message, options, commandSet }) => {
+    help: async (command, { message, options, commandSet }) => {
         await message.channel.send(`Command name is ${command.name}`);
     },
 });
