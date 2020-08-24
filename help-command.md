@@ -1,5 +1,3 @@
-> WIP
-
 `help` is a build-in command that provide information about how to use a command to the user.
 
 ## Behaviour
