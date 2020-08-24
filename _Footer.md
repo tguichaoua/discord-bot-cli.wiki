@@ -1,0 +1,1 @@
+See any typo ? Please open an [issue](https://github.com/tguichaoua/discord-bot-cli/issues/new?assignees=baanloh&labels=bug&template=bug_report.md&title=)
