@@ -1,1 +1,1 @@
-See any typo ? Please open an [issue](https://github.com/tguichaoua/discord-bot-cli/issues/new?assignees=baanloh&labels=bug&template=bug_report.md&title=)
+See any typo ? Please open an [issue](https://github.com/tguichaoua/discord-bot-cli/issues/new?assignees=baanloh&labels=documentation&template=documentation-report.md&title=).
