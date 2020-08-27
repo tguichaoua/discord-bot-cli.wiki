@@ -61,7 +61,6 @@ This help handler is called if there is not command level handler nor command se
 This handler produce a embed message with automaticaly generated data from the command.
 
 ## Customise help behaviour
-> WIP
 
 There is two way to customise: using a help handler on either the command or either on the `CommandSet`, or override the build-in command.
 
