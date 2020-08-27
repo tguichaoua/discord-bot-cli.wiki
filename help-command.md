@@ -62,3 +62,25 @@ This handler produce a embed message with automaticaly generated data from the c
 
 ## Customise help behaviour
 > WIP
+
+There is two way to customise: using a help handler on either the command or either on the `CommandSet`, or override the build-in command.
+
+### Using the help handler
+
+(see the above section to attach the help handler)
+
+The help handler is a function that must return either `void` or either `Promise<void>` and take two arguments:
+- `command`: the command that required help.
+- `context`: an object
+  - `message`: the message that execute the help command.
+  - `options`: the `CommandSetOptions` used.
+  - `commandSet`: the `CommandSet` that parse the command.
+
+### Overriding the build-in command
+
+Instead of loading the build-in command, you can create your own command named `help` (see [create a command](https://github.com/tguichaoua/discord-bot-cli/wiki/Create-a-command))
+
+You can check the implementation of the build-in command:
+[help.cmd.ts](https://github.com/tguichaoua/discord-bot-cli/blob/master/src/commands/help.cmd.ts)
+
+
