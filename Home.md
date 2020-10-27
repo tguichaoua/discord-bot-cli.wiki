@@ -3,6 +3,8 @@
 
 Welcome to the discord-bot-cli wiki!
 
+[Documentation](https://tguichaoua.github.io/discord-bot-cli/v6/)
+
 # What is discord-bot-cli ?
 
 discord-bot-cli is a npm package based on [`discord.js`](https://www.npmjs.com/package/discord.js) to provide tools to make easy to create a command based bot for Discord.
