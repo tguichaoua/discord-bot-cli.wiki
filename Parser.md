@@ -69,7 +69,7 @@ It's possible to add post conditions to parser. These conditions are predicates 
 A type guard can also be used. In this case, the type of the parser is also changed to match the type of the type guard.
 
 ```ts
-import { makeCommand, Parsers } from "../../src/lib";
+import { makeCommand, Parsers } from "discord-bot-cli";
 
 const WeekDays = ["monday", "thuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
 type WeekDay = typeof WeekDays[number]; // "monday" | "thuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday"
@@ -95,7 +95,7 @@ cmd.executor = async ({ a, b }) => {
 The `if` method can also accepts a second argument. This argument is a function that take the value that fail the predicate and must return a `ParseError` object. (see [Parse Errors](#))
 
 ```ts
-import { InvalidStringValueParseError, makeCommand, Parsers } from "../../src/lib";
+import { InvalidStringValueParseError, makeCommand, Parsers } from "discord-bot-cli";
 
 const WeekDays = ["monday", "thuesday", "wednesday", "thursday", "friday", "saturday", "sunday"] as const;
 type WeekDay = typeof WeekDays[number]; // "monday" | "thuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday"
@@ -122,7 +122,7 @@ cmd.executor = async ({ weekDay }) => {
 The `map` method can be used to apply a transformation on the parsed value.
 
 ```ts
-import { makeCommand, Parsers } from "../../src/lib";
+import { makeCommand, Parsers } from "discord-bot-cli";
 
 const choices = ["cat", "dog", "rabbit"] as const;
 
