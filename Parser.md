@@ -6,7 +6,7 @@ To convert command arguments as string into usable value, `discord-bot-cli` use 
 
 To do so, every parser inherit from the abstract class `Parser<T>`, where `T` is the type of the parsed argument.
 
-It's also possible to extend by creating your own parser (see [Create Custom Parser](#)).
+It's also possible to extend by creating your own parser (see [Create A Custom Parser](https://github.com/tguichaoua/discord-bot-cli/wiki/Create-A-Custom-Parser)).
 
 ## Build-in parsers
 Build-in parser can be acceded via the `Parsers` object. They covers commun type (`string`, `integer`, `float` and `boolean`) and discord related types (`User`, `Role`, `Channel`).
